@@ -13,8 +13,8 @@ from pg_gan.discriminator import OnePopModel
 
 def plot_DEEP_SHAP_value(lf: np.array, y:np.array, keras_shap_model: tf.keras.Model, folder: str, sample_name: str):
     """
-    plot shap value and absolute shap value
-    :param lf: last layer values of the model
+    plot DEEP SHAP value and absolute SHAP value and force plots for real and generated data
+    :param lf: last layer values of the model (learned features)
     :param keras_shap_model: one layer model for calculating shap value
     :param folder: path to the output
     :param sample_name: prefix name of sample
@@ -66,8 +66,8 @@ def plot_DEEP_SHAP_value(lf: np.array, y:np.array, keras_shap_model: tf.keras.Mo
 
 def plot_Permutation_SHAP_value(lf: np.array, y:np.array, keras_shap_model: tf.keras.Model, folder: str, sample_name: str):
     """
-    plot shap value and absolute shap value
-    :param last_layer_output: input of keras_model
+    plot permutation SHAP value and absolute SHAP value
+    :param lf: last layer values of the model (learned features)
     :param keras_shap_model: model for calculating shap value
     :param folder: path to the output
     :param sample_name: prefix name of sample
@@ -110,6 +110,12 @@ def plot_Permutation_SHAP_value(lf: np.array, y:np.array, keras_shap_model: tf.k
     np.save(f'{folder}/{sample_name}_permutation_shap_values.npy', shap_values.values)
 
 def extract_last_layer_model(model_path, sample_shape=(198, 36, 2)):
+    """
+    extract the last layer model from the existing keras model
+    :param model_path: path to the kerasmodel
+    :param sample_shape: shape of the sample
+    :return: last layer model
+    """
     # load dist model
     model = OnePopModel(fc_size=64)
     _ = model(keras.Input(shape=sample_shape))
@@ -144,6 +150,7 @@ def main(model_path, pred_lf_path,base_name,y):
 if __name__ == "__main__":
     folder = "keras_models"  
     y=np.load("data/dataset-CEU/y.npy")
+    # test
     #model_path="/ceph/ibmi/mcpg/hxu/keras_models/disc_0.keras"
     #pred_lf_path="/ceph/ibmi/mcpg/hxu/data/dataset-CEU/computed/disc_0_preds_lf.npz"
     #main(model_path,pred_lf_path,'tt',y)
